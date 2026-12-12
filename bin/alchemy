@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Alchemy Protocol CLI.
+
+Usage:
+    bin/alchemy demo
+    bin/alchemy bench [--records N] [--out PATH]
+    bin/alchemy transmute [--dirt RATE] [--seed N] [--records N]
+
+Exit status: 0 success, 2 core package missing/incompatible (nothing
+fabricated), 1 usage error.  All data is simulated; see SPEC.md.
+"""
+
+import sys
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+USAGE = ("usage: alchemy demo | bench [--records N] [--out PATH] | "
+         "transmute [--dirt RATE] [--seed N] [--records N]")
+
+
+def _print_scenario(label, dirt_rate, seed, n_records):
+    from bench.bench import CoreUnavailable, format_table, run_one, summarize
+
+    try:
+        result = run_one(dirt_rate, seed=seed, n_records=n_records)
+    except CoreUnavailable as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 2
+    print("Alchemy Protocol %s (seeded simulation, not real data)" % label)
+    print("dirt rate %.2f, seed %d, %d records" % (dirt_rate, seed, n_records))
+    print(format_table(summarize([{"dirt_rate": dirt_rate, **result}])))
+    hits, misses = (result["pipeline"]["catalyst_hits"],
+                    result["pipeline"]["catalyst_misses"])
+    if hits is not None and misses is not None:
+        print("catalyst cache: %.0f hits, %.0f misses" % (hits, misses))
+    return 0
+
+
+def _parse_opts(args, allowed):
+    """Parse --name value pairs; return dict or None on usage error."""
+    opts = {}
+    i = 0
+    while i < len(args):
+        name = args[i]
+        if name not in allowed or i + 1 >= len(args):
+            return None
+        opts[name] = args[i + 1]
+        i += 2
+    return opts
+
+
+def main(argv):
+    if not argv:
+        print(USAGE, file=sys.stderr)
+        return 1
+    command, rest = argv[0], argv[1:]
+
+    if command == "demo":
+        if rest:
+            print(USAGE, file=sys.stderr)
+            return 1
+        return _print_scenario("demo", dirt_rate=0.25, seed=20261213,
+                               n_records=200)
+
+    if command == "bench":
+        from bench.bench import main as bench_main
+
+        # bench.py's argparse exits 2 on bad flags; map usage to 1.
+        try:
+            return bench_main(rest)
+        except SystemExit as exc:
+            return 1 if exc.code not in (0, None) else 0
+
+    if command == "transmute":
+        opts = _parse_opts(rest, {"--dirt", "--seed", "--records"})
+        if opts is None:
+            print(USAGE, file=sys.stderr)
+            return 1
+        try:
+            dirt = float(opts.get("--dirt", "0.25"))
+            seed = int(opts.get("--seed", "20261213"))
+            records = int(opts.get("--records", "200"))
+        except ValueError:
+            print(USAGE, file=sys.stderr)
+            return 1
+        if not 0.0 <= dirt <= 1.0 or records <= 0:
+            print("error: --dirt must be in [0, 1] and --records positive",
+                  file=sys.stderr)
+            return 1
+        return _print_scenario("transmute", dirt_rate=dirt, seed=seed,
+                               n_records=records)
+
+    print(USAGE, file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
