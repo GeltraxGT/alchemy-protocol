@@ -60,7 +60,7 @@ def _call_runner(runner, seed, dirt_rate, n_records):
     wanted = {
         "seed": seed,
         "dirt_rate": dirt_rate, "dirt": dirt_rate, "dirt_level": dirt_rate,
-        "rate": dirt_rate,
+        "rate": dirt_rate, "level": dirt_rate, "use_catalyst": True,
         "n_records": n_records, "records": n_records, "count": n_records,
         "n": n_records, "size": n_records,
     }
@@ -76,8 +76,8 @@ def _call_runner(runner, seed, dirt_rate, n_records):
         seen = set()
         for key in list(kwargs):
             concept = ("seed" if key == "seed" else
-                       "dirt" if key in ("dirt_rate", "dirt", "dirt_level", "rate")
-                       else "n")
+                       "dirt" if key in ("dirt_rate", "dirt", "dirt_level", "rate", "level")
+                       else "catalyst" if key == "use_catalyst" else "n")
             if concept in seen:
                 del kwargs[key]
             seen.add(concept)
@@ -104,7 +104,7 @@ def _pick(mapping, names):
     return None
 
 
-_PURITY = ("purity", "mean_purity", "avg_purity", "final_purity",
+_PURITY = ("effective_purity", "mean_output_purity", "purity", "mean_purity", "avg_purity", "final_purity",
            "accepted_purity", "mean_accepted_purity")
 _COST = ("cost", "total_cost", "mean_cost", "cost_per_record",
          "cost_per_input", "avg_cost")
