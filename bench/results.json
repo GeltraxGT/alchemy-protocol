@@ -1,0 +1,402 @@
+{
+  "benchmark": "alchemy-protocol: staged pipeline vs single-pass ETL",
+  "simulation": true,
+  "note": "Seeded simulated dirt; invented costs/profiles. See SPEC.md sections 10 and 13.",
+  "records_per_run": 500,
+  "dirt_levels": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "seeds": [
+    20261213,
+    20261214,
+    20261215
+  ],
+  "summary_by_dirt_level": [
+    {
+      "dirt_rate": 0.0,
+      "runs": 3,
+      "pipeline": {
+        "purity": 0.995816,
+        "cost": 1285.8,
+        "failures": 0.0,
+        "accepted": 500.0,
+        "catalyst_hits": 2210.6666666666665,
+        "catalyst_misses": 289.3333333333333
+      },
+      "baseline": {
+        "purity": 0.9696253333333335,
+        "cost": 2000.0,
+        "failures": 0.0,
+        "accepted": 500.0
+      },
+      "delta": {
+        "purity_pipeline_minus_baseline": 0.026190666666666584,
+        "cost_pipeline_minus_baseline": -714.2
+      }
+    },
+    {
+      "dirt_rate": 0.1,
+      "runs": 3,
+      "pipeline": {
+        "purity": 0.985293,
+        "cost": 2998.2333333333336,
+        "failures": 1.6666666666666667,
+        "accepted": 498.3333333333333,
+        "catalyst_hits": 1520.3333333333333,
+        "catalyst_misses": 973.0
+      },
+      "baseline": {
+        "purity": 0.9300796666666665,
+        "cost": 2000.0,
+        "failures": 2.6666666666666665,
+        "accepted": 497.3333333333333
+      },
+      "delta": {
+        "purity_pipeline_minus_baseline": 0.05521333333333345,
+        "cost_pipeline_minus_baseline": 998.2333333333336
+      }
+    },
+    {
+      "dirt_rate": 0.25,
+      "runs": 3,
+      "pipeline": {
+        "purity": 0.967459,
+        "cost": 4828.2,
+        "failures": 5.333333333333333,
+        "accepted": 494.6666666666667,
+        "catalyst_hits": 810.0,
+        "catalyst_misses": 1671.3333333333333
+      },
+      "baseline": {
+        "purity": 0.8620006666666665,
+        "cost": 2000.0,
+        "failures": 9.333333333333334,
+        "accepted": 490.6666666666667
+      },
+      "delta": {
+        "purity_pipeline_minus_baseline": 0.10545833333333343,
+        "cost_pipeline_minus_baseline": 2828.2
+      }
+    },
+    {
+      "dirt_rate": 0.5,
+      "runs": 3,
+      "pipeline": {
+        "purity": 0.9461683333333334,
+        "cost": 6209.05,
+        "failures": 8.0,
+        "accepted": 492.0,
+        "catalyst_hits": 279.6666666666667,
+        "catalyst_misses": 2194.3333333333335
+      },
+      "baseline": {
+        "purity": 0.7672173333333333,
+        "cost": 2000.0,
+        "failures": 14.666666666666666,
+        "accepted": 485.3333333333333
+      },
+      "delta": {
+        "purity_pipeline_minus_baseline": 0.17895100000000008,
+        "cost_pipeline_minus_baseline": 4209.05
+      }
+    },
+    {
+      "dirt_rate": 0.75,
+      "runs": 3,
+      "pipeline": {
+        "purity": 0.9168729999999999,
+        "cost": 6402.816666666667,
+        "failures": 14.666666666666666,
+        "accepted": 485.3333333333333,
+        "catalyst_hits": 173.33333333333334,
+        "catalyst_misses": 2276.6666666666665
+      },
+      "baseline": {
+        "purity": 0.6447806666666667,
+        "cost": 2000.0,
+        "failures": 41.666666666666664,
+        "accepted": 458.3333333333333
+      },
+      "delta": {
+        "purity_pipeline_minus_baseline": 0.27209233333333327,
+        "cost_pipeline_minus_baseline": 4402.816666666667
+      }
+    }
+  ],
+  "runs": [
+    {
+      "dirt_rate": 0.0,
+      "seed": 20261213,
+      "pipeline": {
+        "purity": 0.996324,
+        "cost": 1300.5,
+        "failures": 0.0,
+        "accepted": 500.0,
+        "catalyst_hits": 2204.0,
+        "catalyst_misses": 296.0
+      },
+      "baseline": {
+        "purity": 0.969925,
+        "cost": 2000.0,
+        "failures": 0.0,
+        "accepted": 500.0
+      }
+    },
+    {
+      "dirt_rate": 0.0,
+      "seed": 20261214,
+      "pipeline": {
+        "purity": 0.996641,
+        "cost": 1273.95,
+        "failures": 0.0,
+        "accepted": 500.0,
+        "catalyst_hits": 2217.0,
+        "catalyst_misses": 283.0
+      },
+      "baseline": {
+        "purity": 0.969559,
+        "cost": 2000.0,
+        "failures": 0.0,
+        "accepted": 500.0
+      }
+    },
+    {
+      "dirt_rate": 0.0,
+      "seed": 20261215,
+      "pipeline": {
+        "purity": 0.994483,
+        "cost": 1282.95,
+        "failures": 0.0,
+        "accepted": 500.0,
+        "catalyst_hits": 2211.0,
+        "catalyst_misses": 289.0
+      },
+      "baseline": {
+        "purity": 0.969392,
+        "cost": 2000.0,
+        "failures": 0.0,
+        "accepted": 500.0
+      }
+    },
+    {
+      "dirt_rate": 0.1,
+      "seed": 20261213,
+      "pipeline": {
+        "purity": 0.985457,
+        "cost": 2935.3,
+        "failures": 2.0,
+        "accepted": 498.0,
+        "catalyst_hits": 1546.0,
+        "catalyst_misses": 946.0
+      },
+      "baseline": {
+        "purity": 0.931801,
+        "cost": 2000.0,
+        "failures": 3.0,
+        "accepted": 497.0
+      }
+    },
+    {
+      "dirt_rate": 0.1,
+      "seed": 20261214,
+      "pipeline": {
+        "purity": 0.983804,
+        "cost": 3050.05,
+        "failures": 2.0,
+        "accepted": 498.0,
+        "catalyst_hits": 1499.0,
+        "catalyst_misses": 993.0
+      },
+      "baseline": {
+        "purity": 0.92775,
+        "cost": 2000.0,
+        "failures": 3.0,
+        "accepted": 497.0
+      }
+    },
+    {
+      "dirt_rate": 0.1,
+      "seed": 20261215,
+      "pipeline": {
+        "purity": 0.986618,
+        "cost": 3009.35,
+        "failures": 1.0,
+        "accepted": 499.0,
+        "catalyst_hits": 1516.0,
+        "catalyst_misses": 980.0
+      },
+      "baseline": {
+        "purity": 0.930688,
+        "cost": 2000.0,
+        "failures": 2.0,
+        "accepted": 498.0
+      }
+    },
+    {
+      "dirt_rate": 0.25,
+      "seed": 20261213,
+      "pipeline": {
+        "purity": 0.974835,
+        "cost": 4656.1,
+        "failures": 2.0,
+        "accepted": 498.0,
+        "catalyst_hits": 879.0,
+        "catalyst_misses": 1613.0
+      },
+      "baseline": {
+        "purity": 0.863286,
+        "cost": 2000.0,
+        "failures": 12.0,
+        "accepted": 488.0
+      }
+    },
+    {
+      "dirt_rate": 0.25,
+      "seed": 20261214,
+      "pipeline": {
+        "purity": 0.964285,
+        "cost": 4926.75,
+        "failures": 7.0,
+        "accepted": 493.0,
+        "catalyst_hits": 767.0,
+        "catalyst_misses": 1707.0
+      },
+      "baseline": {
+        "purity": 0.860157,
+        "cost": 2000.0,
+        "failures": 10.0,
+        "accepted": 490.0
+      }
+    },
+    {
+      "dirt_rate": 0.25,
+      "seed": 20261215,
+      "pipeline": {
+        "purity": 0.963257,
+        "cost": 4901.75,
+        "failures": 7.0,
+        "accepted": 493.0,
+        "catalyst_hits": 784.0,
+        "catalyst_misses": 1694.0
+      },
+      "baseline": {
+        "purity": 0.862559,
+        "cost": 2000.0,
+        "failures": 6.0,
+        "accepted": 494.0
+      }
+    },
+    {
+      "dirt_rate": 0.5,
+      "seed": 20261213,
+      "pipeline": {
+        "purity": 0.946359,
+        "cost": 6187.7,
+        "failures": 8.0,
+        "accepted": 492.0,
+        "catalyst_hits": 294.0,
+        "catalyst_misses": 2182.0
+      },
+      "baseline": {
+        "purity": 0.774355,
+        "cost": 2000.0,
+        "failures": 10.0,
+        "accepted": 490.0
+      }
+    },
+    {
+      "dirt_rate": 0.5,
+      "seed": 20261214,
+      "pipeline": {
+        "purity": 0.941856,
+        "cost": 6230.4,
+        "failures": 10.0,
+        "accepted": 490.0,
+        "catalyst_hits": 258.0,
+        "catalyst_misses": 2210.0
+      },
+      "baseline": {
+        "purity": 0.755312,
+        "cost": 2000.0,
+        "failures": 22.0,
+        "accepted": 478.0
+      }
+    },
+    {
+      "dirt_rate": 0.5,
+      "seed": 20261215,
+      "pipeline": {
+        "purity": 0.95029,
+        "cost": 6209.05,
+        "failures": 6.0,
+        "accepted": 494.0,
+        "catalyst_hits": 287.0,
+        "catalyst_misses": 2191.0
+      },
+      "baseline": {
+        "purity": 0.771985,
+        "cost": 2000.0,
+        "failures": 12.0,
+        "accepted": 488.0
+      }
+    },
+    {
+      "dirt_rate": 0.75,
+      "seed": 20261213,
+      "pipeline": {
+        "purity": 0.922479,
+        "cost": 6441.6,
+        "failures": 12.0,
+        "accepted": 488.0,
+        "catalyst_hits": 173.0,
+        "catalyst_misses": 2291.0
+      },
+      "baseline": {
+        "purity": 0.65213,
+        "cost": 2000.0,
+        "failures": 38.0,
+        "accepted": 462.0
+      }
+    },
+    {
+      "dirt_rate": 0.75,
+      "seed": 20261214,
+      "pipeline": {
+        "purity": 0.912015,
+        "cost": 6390.3,
+        "failures": 17.0,
+        "accepted": 483.0,
+        "catalyst_hits": 169.0,
+        "catalyst_misses": 2273.0
+      },
+      "baseline": {
+        "purity": 0.651507,
+        "cost": 2000.0,
+        "failures": 33.0,
+        "accepted": 467.0
+      }
+    },
+    {
+      "dirt_rate": 0.75,
+      "seed": 20261215,
+      "pipeline": {
+        "purity": 0.916125,
+        "cost": 6376.55,
+        "failures": 15.0,
+        "accepted": 485.0,
+        "catalyst_hits": 178.0,
+        "catalyst_misses": 2266.0
+      },
+      "baseline": {
+        "purity": 0.630705,
+        "cost": 2000.0,
+        "failures": 54.0,
+        "accepted": 446.0
+      }
+    }
+  ]
+}
